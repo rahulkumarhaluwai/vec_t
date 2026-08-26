@@ -341,6 +341,17 @@ mod tests {
         } // v drops here
         assert_eq!(counter.get(), 10);
     }
+        #[test]
+        fn myvec_is_send_across_threads() {
+            let mut vec = MyVec::new();
+            let handle = std::thread::spawn(move || {
+                vec.push(10);
+                vec.push(20);
+                vec.push(30);
+                vec.len()
+            });
+            assert_eq!(handle.join().unwrap(), 3);
+        }
 
     #[test]
     fn pop_moves_ownership_out_it_is_not_a_drop() {
